@@ -1,9 +1,10 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Salto Cósmico</title>
+<meta name="claude:search" content="Juego espacial de saltos en español para computador y celular. Un niño astronauta corre y salta de planeta en planeta por el Sistema Solar y exoplanetas, esquiva agujeros negros, vuela con supernovas y saluda alienígenas. Plataformas de avance automático, con dibujos de colores sobre un cielo estrellado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Space+Mono:wght@700&display=swap">
@@ -219,13 +220,13 @@ const SOLAR=[
   {name:'Mercurio',r:72,kind:'rocky',c:['#c9c1b6','#6f675f'],glow:'#d8d0c4',fact:'El planeta más cercano al Sol.'},
   {name:'Venus',r:62,kind:'cloudy',c:['#f6dda3','#c48a45'],glow:'#ffd98a',fact:'El planeta más caliente: ¡460 °C!'},
   {name:'Tierra',r:66,kind:'earth',c:['#3b86e8','#163f91'],glow:'#7fc4ff',fact:'Nuestro hogar. El 71% es agua.'},
-  {name:'Luna',r:34,kind:'rocky',c:['#ececec','#8a8a8a'],glow:'#ffffff',fact:'Está a 384.400 km de la Tierra.'},
+  {name:'Luna',r:46,kind:'rocky',c:['#ececec','#8a8a8a'],glow:'#ffffff',fact:'Está a 384.400 km de la Tierra.'},
   {name:'Marte',r:52,kind:'rocky',c:['#ef8150','#8c3114'],glow:'#ff9a6a',fact:'El planeta rojo. Tiene el volcán más alto: el Monte Olimpo.'},
   {name:'Júpiter',r:135,kind:'gas',c:['#ecd2ad','#b47c52','#f6e7cf','#9a5d3b'],glow:'#f3c99a',spot:true,fact:'El más grande. Su Gran Mancha Roja es una tormenta gigante.'},
   {name:'Saturno',r:100,kind:'gas',ring:'wide',c:['#f2dea8','#c9a764','#ead39b'],glow:'#ffe7a8',fact:'Sus anillos están hechos de hielo y roca.'},
   {name:'Urano',r:80,kind:'gas',ring:'thin',c:['#b4f1f3','#7ccfd8','#a0e6ea'],glow:'#c4fbff',fact:'Gira de lado, como una pelota rodando.'},
   {name:'Neptuno',r:78,kind:'gas',c:['#5a86f5','#2a43b3','#78a3ff'],glow:'#7ea6ff',fact:'Tiene los vientos más rápidos: 2.100 km/h.'},
-  {name:'Plutón',r:38,kind:'ice',heart:true,c:['#f1dcc6','#9c7558'],glow:'#ffe9d2',fact:'Planeta enano con un corazón de hielo.'},
+  {name:'Plutón',r:50,kind:'ice',heart:true,c:['#f1dcc6','#9c7558'],glow:'#ffe9d2',fact:'Planeta enano con un corazón de hielo.'},
 ];
 const EXO=[
   {name:'Próxima b',kind:'rocky',c:['#cf7f5c','#6a3220'],glow:'#ff9f7a',fact:'El exoplaneta más cercano: a 4,2 años luz.'},
@@ -451,7 +452,7 @@ function newPlanet(def,x,top,rOverride){
 }
 function randomExo(){
   let d;do{d=pick(EXO)}while(d.name===lastExo);lastExo=d.name;
-  const r=d.kind==='gas'?rand(80,125):rand(40,80);return {def:d,r};
+  const r=d.kind==='gas'?rand(80,125):rand(56,92);return {def:d,r};
 }
 function addPlanet(){
   const prev=planets[planets.length-1];
@@ -461,10 +462,10 @@ function addPlanet(){
   else{const e=randomExo();def=e.def;r=e.def===J1407B?J1407B.r:e.r}
   genIndex++;
   const diff=Math.min(1,genIndex/45);
-  let gap=rand(60,120+diff*80);
-  let top=clamp(prev.top+rand(-90,95),-220,260);
+  let gap=rand(45,90+diff*55);
+  let top=clamp(prev.top+rand(-55,65),-220,260);
   const hasHole=genIndex>=7&&Math.random()<.38+diff*.2;
-  if(hasHole) gap=Math.max(gap,rand(170,215));
+  if(hasHole) gap=Math.max(gap,rand(150,185));
   if(top<prev.top-70) gap=Math.min(gap,150);
   const x=prev.x+prev.r+gap+r;
   const p=newPlanet(def,x,top,r);
@@ -477,7 +478,7 @@ function addPlanet(){
   }
   const gx0=prev.x+prev.r,gx1=p.x-p.r,mid=(gx0+gx1)/2,hi=Math.min(prev.top,top);
   if(hasHole){
-    holes.push({x:mid+rand(-15,15),y:hi-rand(75,165),r:20,range:300,portal:Math.random()<.4,spin:Math.random()*TAU});
+    holes.push({x:mid+rand(-15,15),y:hi-rand(125,195),r:20,range:300,portal:Math.random()<.4,spin:Math.random()*TAU});
   }else{
     if(genIndex>=2&&Math.random()<.6){
       const n=pick(STAR_NAMES),cc=pick(STAR_COLORS);
@@ -566,6 +567,7 @@ function die(title,reason){
   $('rDist').textContent=d.toFixed(1);$('rAge').textContent=game.age.toFixed(1);
   $('rPl').textContent=game.visitedNames.length;$('rNova').textContent=game.novas;$('rDust').textContent=game.dust;$('rRes').textContent=game.rescues;
   $('rVisited').textContent='Visitaste: '+game.visitedNames.join(', ')+'.';
+  if(game.form==='viejo'){game.age=Math.max(game.age,90);$('rAge').textContent=game.age.toFixed(1);}
   if(game.form==='baby'){game.age=1;$('rAge').textContent='1';}
   $('finalLabel').textContent=finalLabel();
   $('finalAge').textContent=game.form==='baby'?'1 añito':Math.floor(game.age)+' años';
@@ -584,7 +586,7 @@ function burst(x,y,n,colors,spd,life,size){
   for(let i=0;i<n;i++){const a=Math.random()*TAU,v=rand(spd*.2,spd);parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:rand(life*.5,life),max:life,c:pick(colors),s:rand(size*.5,size)});}
 }
 
-const GRAV=1500,JUMP=660,THRUST=1950,BHG=9e6;
+const GRAV=1500,JUMP=660,THRUST=1950,BHG=6.5e6;
 function update(dt){
   time+=dt;
   if(mode==='absorb'){updateAbsorb(dt);updateParts(dt);return}
@@ -595,7 +597,7 @@ function update(dt){
   const mul=slowHeld?.62:fastHeld?1.38:1;
   if(!game.ready&&jumpBuf>0){game.ready=true;jumpBuf=0;
     if(game.rescues>0)toast('¡A seguir, Rafa!','');else toast('¡A volar, Rafa!','Sales de Mercurio, junto al Sol.');}
-  const base=game.ready?(210+Math.min(120,d*1.2))*mul:0;
+  const base=game.ready?(185+Math.min(85,d*.8))*mul:0;
   P.thrust=false;
   if(jumpBuf>0)jumpBuf-=dt;
   // dilatación del tiempo
@@ -618,7 +620,7 @@ function update(dt){
     const g=P.ground;
     P.x+=(base+P.ex)*dt;P.ex*=Math.max(0,1-2*dt);
     const dx=P.x-g.x;
-    if(Math.abs(dx)>g.r*.97){P.ground=null;P.vy=80;P.coyote=.12;P.air=0;}
+    if(Math.abs(dx)>g.r*.97){P.ground=null;P.vy=80;P.coyote=.22;P.air=0;}
     else{P.y=g.y-Math.sqrt(g.r*g.r-dx*dx);P.angle=Math.asin(dx/g.r);P.fuel=Math.min(100,P.fuel+70*dt);P.phase+=dt*base/16;}
     if(!game.ready)return;
     if(P.ground&&jumpBuf>0){doJump();}
@@ -626,38 +628,45 @@ function update(dt){
     P.air+=dt;if(P.coyote>0){P.coyote-=dt;if(jumpBuf>0){doJump();}}
     let ax=0,ay=GRAV;
     if(!jumpHeld&&P.vy<-260&&game.boost<=0)P.vy=-260; // salto corto si sueltas
-    if(jumpHeld&&P.air>.16&&P.fuel>0&&P.vy>-240){ay-=THRUST;P.fuel=Math.max(0,P.fuel-(skin==='surf'?34:48)*dt);P.thrust=true;
+    if(jumpHeld&&P.air>.16&&P.fuel>0&&P.vy>-240){ay-=P.vy>0?THRUST*1.4:THRUST;P.fuel=Math.max(0,P.fuel-(skin==='surf'?26:36)*dt);P.thrust=true;
       if(Math.random()<.7)parts.push({x:P.x-6,y:P.y-8,vx:rand(-60,-20),vy:rand(120,220),life:.35,max:.35,c:pick(['#ffd27a','#ff8a3d','#fff']),s:rand(2,4)});}
     if(downHeld)ay+=1900;
+    let over=false;
     // gravedad de cada planeta: atrae a Rafa cuando pasa cerca
     for(const pl of planets){
-      const dx=pl.x-P.x,dy=pl.y-P.y;if(Math.abs(dx)>pl.r+170)continue;
-      const dd=Math.hypot(dx,dy),reach=pl.r+170;
-      if(dd<reach&&Math.abs(dx)<pl.r*1.05&&dy>0&&P.vy>-150&&pl!==game.lastPlanet&&game.boost<=0){const f=1-(dd-pl.r)/170;ay+=1500*Math.min(1,f);}
+      const dx=pl.x-P.x,dy=pl.y-P.y;if(Math.abs(dx)>pl.r+260)continue;
+      const dd=Math.hypot(dx,dy),reach=pl.r+260;
+      if(dd<reach&&Math.abs(dx)<pl.r*1.05&&dy>0&&P.vy>-300&&!P.thrust&&pl!==game.lastPlanet&&game.boost<=0){const f=1.3-(dd-pl.r)/260;ay+=1500*Math.min(1,f);over=true;}
     }
+    if(over)P.ex*=Math.max(0,1-4*dt);
     if(game.boost>0){ // vuelo de supernova: rápido, sin caer, se puede dirigir
       game.boost-=dt;P.thrust=true;
       ay=(jumpHeld?-1100:0)+(downHeld?1100:0)-P.vy*4;
       P.ex+=(260-P.ex)*Math.min(1,dt*4);
       if(Math.random()<.9)parts.push({x:P.x-8,y:P.y-14,vx:rand(-120,-40),vy:rand(-30,30),life:.5,max:.5,c:pick(['#fff','#ffd27a','#ff8a3d','#ff6fa8']),s:rand(2,4)});
-      if(game.boost<=0)P.fuel=100;
+      if(game.boost<=0){ // el vuelo termina solo cuando hay un planeta debajo
+        if(planets.some(p=>Math.abs(p.x-P.x)<p.r*.5&&p.top>P.y)){P.fuel=100;P.ex=0;game.lastPlanet=null;}
+        else{game.boost=.02;ay=0;const q=planets.find(p=>p.x>P.x);if(q)P.vy=clamp((q.top-80-P.y)*4,-420,420);}}
     }
     for(const h of holes){
       const dx=h.x-P.x,dy=h.y-(P.y-16),dd=Math.hypot(dx,dy);
+      if(game.boost>0)continue; // la supernova lo protege
       if(dd<h.range){const a=BHG/Math.max(dd,34)**2;ax+=a*dx/dd;ay+=a*dy/dd;
         if(!game.hint){game.hint=true;toast('¡Agujero negro!','No se puede saltar. Esquívalo por arriba o por abajo.','#c9b4ff');}}
       if(dd<h.r+8){startAbsorb(h);return}
     }
     P.ex+=ax*dt;P.vy+=ay*dt;
     P.ex=clamp(P.ex*(1-.9*dt),-base*.85,750);P.vy=clamp(P.vy,-950,1150);
-    P.x+=(base+P.ex)*dt;P.y+=P.vy*dt;
+    // planeo: cae despacio mientras cruza hacia el planeta siguiente
+    if(!over&&!downHeld&&P.vy>190&&planets.some(p=>p!==game.lastPlanet&&p.x>P.x&&p.x-p.r-P.x<200&&P.y<p.y+p.r*.5))P.vy=190;
+    P.x+=(base+P.ex)*dt*(over?.7:1);P.y+=P.vy*dt; // frena sobre un planeta para caer bien
     P.angle+=(clamp(P.vy/2200,-.35,.45)-P.angle)*Math.min(1,dt*8);
     P.phase+=dt*4;
     for(const pl of planets){
       if(Math.abs(pl.x-P.x)>pl.r+20)continue;
       const dx=P.x-pl.x,dy=P.y-pl.y,dd=Math.hypot(dx,dy);
       if(dd<pl.r){
-        if(dy<pl.r*.4&&P.vy>-60){if(Math.abs(dx)>pl.r*.95)P.x=pl.x+Math.sign(dx)*pl.r*.95;land(pl);break}
+        if(dy<pl.r*.55&&P.vy>-60){if(Math.abs(dx)>pl.r*.95)P.x=pl.x+Math.sign(dx)*pl.r*.95;land(pl);break}
         const nx=dx/dd,ny=dy/dd;P.x=pl.x+nx*(pl.r+.5);P.y=pl.y+ny*(pl.r+.5);
         const vn=(base+P.ex)*nx+P.vy*ny;if(vn<0){P.ex-=vn*nx*1.3;P.vy-=vn*ny*1.3;}
       }
@@ -680,8 +689,8 @@ function update(dt){
   for(const w of whites)w.t+=dt;
   for(const z of zones)if(!z.seen&&P.x>z.x0+150){z.seen=true;setTimeout(()=>{if(mode==='play')toast(z.name,z.fact,'#cfe0ff')},2600);}
   // generar y limpiar
-  while(planets[planets.length-1].x<camX+W+1400) addPlanet();
-  const cut=camX-700;
+  while(planets[planets.length-1].x<P.x+W+1400) addPlanet();
+  const cut=P.x-W*.32-700;
   planets=planets.filter(p=>p.x+p.r>cut);holes=holes.filter(h=>h.x>cut);stars=stars.filter(s=>s.x>cut&&!(s.state!=='idle'&&s.t>2));
   dusts=dusts.filter(q=>q.x>cut&&!q.taken);whites=whites.filter(w=>w.t<5);
   updateParts(dt);
@@ -699,6 +708,7 @@ function land(pl){
 }
 /* Lo que le pasa a Rafa cuando un agujero negro se lo traga */
 const FORMS={
+  viejo:{title:'¡Rafa salió viejo y con barba larga!',reason:'Afuera pasaron muchísimos años y la barba le creció hasta las rodillas.',label:'viejo con barba larga'},
   baby:{title:'¡El agujero negro convirtió a Rafa en guagüita!',reason:'Adentro el tiempo corrió al revés y Rafa volvió a ser bebé.',label:'guagüita'},
   spaghetti:{title:'¡Rafa quedó como espagueti!',reason:'La gravedad lo estiró como un fideo. Los científicos le llaman espaguetificación.',label:'estirado como espagueti'},
   alien:{title:'¡Rafa salió convertido en alienígena!',reason:'El agujero negro lo mandó a otro mundo y volvió verde y con antenas.',label:'alienígena'},
@@ -1021,6 +1031,13 @@ function drawKid(x,y,ang,ph,age,thrust,sc,air){
     ctx.moveTo(-3.5,-31);ctx.quadraticCurveTo(-2,-25+bl*-1,2+bl*1,-22-bl*-6);ctx.quadraticCurveTo(7,-25,8,-31);ctx.closePath();ctx.fill();
     ctx.fillStyle=skinC;ctx.beginPath();ctx.ellipse(4.5,-30.5,2.2,1,0,0,TAU);ctx.fill();}
   if(age>=75){ctx.fillStyle='#f4f4f4';ctx.fillRect(2.2,-37.6,4.6,1.7);} // cejas blancas de abuelo
+  if(kidForm==='viejo'){ // barba larguísima, hasta las rodillas
+    ctx.fillStyle='#f4f4f4';ctx.beginPath();ctx.moveTo(-4.5,-31);ctx.quadraticCurveTo(-5,-18,1,-9);ctx.quadraticCurveTo(3,-5.5,5.5,-4);
+    ctx.quadraticCurveTo(6.5,-8,9,-13);ctx.quadraticCurveTo(12,-22,8.4,-31);ctx.quadraticCurveTo(2,-27.5,-4.5,-31);ctx.closePath();ctx.fill();
+    ctx.strokeStyle='rgba(150,155,175,.75)';ctx.lineWidth=.7;
+    for(const [a,b] of [[-1,2.5],[2.2,4.6],[5.4,6.6]]){ctx.beginPath();ctx.moveTo(a,-26);ctx.quadraticCurveTo(a-.6,-17,b,-9);ctx.stroke();}
+    ctx.fillStyle='#b5656a';ctx.beginPath();ctx.ellipse(4.6,-29.2,1.9,.8,0,0,TAU);ctx.fill();
+  }
   ctx.fillStyle='#1b1b2e';ctx.beginPath();ctx.arc(4.4,-34,1.1,0,TAU);ctx.fill();
   if(age<18){ctx.strokeStyle='#8a3a2a';ctx.lineWidth=1;ctx.beginPath();ctx.arc(4,-31,2,0.2,Math.PI*.8);ctx.stroke();}
   if(age>=50){ctx.strokeStyle='rgba(120,70,50,.6)';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(2,-37.5);ctx.lineTo(6,-37.8);ctx.stroke();}
@@ -1120,5 +1137,6 @@ window.__salto={get P(){return P},get planets(){return planets},get mode(){retur
     ctx.scale(2,2);ages.forEach((a,i)=>drawKid(30+i*60,68,0,0,a,false,1,false));ctx=old;return c.toDataURL();}};
 })();
 </script>
+
 </body>
 </html>
